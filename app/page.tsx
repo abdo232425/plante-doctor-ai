@@ -88,7 +88,7 @@ export default function Home() {
 
   return (
     <main style={{ padding: 16, paddingBottom: 76, marginBottom: 0, background: "#ffffff", overflowX: "hidden", minHeight: "100vh", position: "relative" }}>
-      <style>{`body,html{background:#ffffff !important;margin:0;padding:0;overflow-x:hidden} .leafFade{position:absolute;opacity:0;animation:leafFade 5s ease-in-out infinite;pointer-events:none;z-index:0} @keyframes leafFade{0%{opacity:0;transform:scale(0.6) rotate(0deg)}25%{opacity:0.5;transform:scale(1) rotate(12deg)}50%{opacity:0.7;transform:scale(1.05) rotate(-8deg)}75%{opacity:0.4;transform:scale(1) rotate(8deg)}100%{opacity:0;transform:scale(0.6) rotate(0deg)}} .glowTitle{text-shadow:0 0 18px rgba(34,197,94,0.7);font-size:32px} .shine{border-radius:22px} @keyframes iMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}} .iBtn{animation:iMove 2s infinite !important}`}</style>
+      <style>{`body,html{background:#ffffff !important;margin:0;padding:0;overflow-x:hidden} .leafFade{position:absolute;opacity:0;animation:leafFade 5s ease-in-out infinite;pointer-events:none;z-index:0} @keyframes leafFade{0%{opacity:0;transform:scale(0.6) rotate(0deg)}25%{opacity:0.5;transform:scale(1) rotate(12deg)}50%{opacity:0.7;transform:scale(1.05) rotate(-8deg)}75%{opacity:0.4;transform:scale(1) rotate(8deg)}100%{opacity:0;transform:scale(0.6) rotate(0deg)}} .glowTitle{text-shadow:0 0 18px rgba(34,197,94,0.7);font-size:32px} .shine{border-radius:22px}  `}</style>
 
       {/* Feuilles - apparaissent / disparaissent derriere */}
       <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden", background: "transparent" }}>
@@ -114,33 +114,10 @@ export default function Home() {
           <div style={{ fontSize: 11, color: "#666", marginTop: 8, lineHeight: 1.6 }}>Abdeladim Zouhair • Hafsa Abdelmoumen<br/>Arwa Akoujim • Fatima Zahra El Maachi</div>
         </div>
 
-
-        {/* TEAM - TOUT EST PRET EN CODE, SANS IMAGE EXTERNE */}
-        <div style={{ textAlign: "center", padding: 16, borderRadius: 22, background: "#FFF8E7", border: "1px solid #eeeeee", marginBottom: 12, position: "relative", overflow: "hidden" }}>
-          <div style={{ fontSize: 13, fontWeight: "bold", color: "#0F3D2E" }}>Lycee Abdellah Ben Yassine - Inzegane</div>
-          <div style={{ fontSize: 12, color: "#666", marginTop: 4 }}>Club de Technologie et Intelligence Artificielle - Projet Educatif</div>
-          <div style={{ fontSize: 12, fontWeight: "bold", color: "#0F3D2E", marginTop: 8 }}>Francais | العربية</div>
-          <div style={{ width: "100%", borderRadius: 16, marginTop: 10, background: "#ffffff", border: "1px solid #eeeeee", padding: 16, textAlign: "center", position: "relative" }}>
-            <span style={{ position: "absolute", top: 4, left: 8, fontSize: 18 }}>🌹</span><span style={{ position: "absolute", top: 4, right: 8, fontSize: 18 }}>🌷</span><span style={{ position: "absolute", bottom: 4, left: 8, fontSize: 18 }}>🌸</span><span style={{ position: "absolute", bottom: 4, right: 8, fontSize: 18 }}>🌹</span>
-            <div style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg,#22c55e,#0F3D2E)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36, margin: "auto" }}>🌱</div>
-            <div style={{ fontWeight: "900", fontSize: 18, color: "#0F3D2E", marginTop: 8 }}>Plante Doctor AI</div>
-            <div style={{ fontSize: 12, color: "#666" }}>Club de Technologie et Intelligence Artificielle</div>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
-            <div style={{ background: "#ffffff", borderRadius: 14, padding: 10, border: "1px solid #eeeeee" }}><b>01</b><br/>Abdeladim Zouhair</div>
-            <div style={{ background: "#ffffff", borderRadius: 14, padding: 10, border: "1px solid #eeeeee" }}><b>02</b><br/>Hafsa Abdelmoumen</div>
-            <div style={{ background: "#ffffff", borderRadius: 14, padding: 10, border: "1px solid #eeeeee" }}><b>03</b><br/>Arwa Akoujim</div>
-            <div style={{ background: "#ffffff", borderRadius: 14, padding: 10, border: "1px solid #eeeeee" }}><b>04</b><br/>Fatima Zahra El Maachi</div>
-          </div>
-          <div style={{ background: "#0F3D2E", color: "#fff", borderRadius: 14, padding: 12, marginTop: 10, textAlign: "left" }}>
-            <b>Encadrement</b><br/>Dr Houda El Khiyat - Superviseur du laboratoire des sciences de la vie et de la terre<br/>Abdel Samad Al Watiq - Lycee Abdellah Ben Yassine - Inzegane
-          </div>
-          <div style={{ fontSize: 22, marginTop: 6 }}>🌹🌷🌸</div>
-        </div>
         {page === "home" && (
           <>
             <div style={{ textAlign: "center" }}>
-              <h1 className="glowTitle" style={{ margin: 0, color: "#0F3D2E" }}>🌱 {T.title}</h1>
+              <h1 className="glowTitle" style={{ margin: 0, color: "#0F3D2E" }}>🩺 {T.title}</h1>
               <p style={{ color: "#666", fontSize: 14, margin: "6px 0" }}>{T.sub}</p>
             </div>
             <div style={{ background: "#ffffff", padding: 14, borderRadius: 18, marginTop: 12, boxShadow: "0 4px 18px rgba(0,0,0,0.06)" }}>
@@ -190,7 +167,6 @@ export default function Home() {
 
         {/* i en bas - infos equipe */}
         <div style={{ textAlign: "center", marginTop: 18 }}>
-          <button className="iBtn" onClick={() => setShowTeam(!showTeam)} style={{ width: 36, height: 36, borderRadius: "50%", background: "#0F3D2E", color: "#fff", border: 0, fontWeight: "bold", fontSize: 16 }}>i</button>
           {showTeam && <div style={{ background: "#ffffff", border: "1px solid #eeeeee", borderRadius: 14, padding: 12, marginTop: 8, fontSize: 13, lineHeight: 1.7 }}>Lycée Abdellah Ben Yassine - Inzegane<br/>Abdeladim Zouhair • Hafsa Abdelmoumen • Arwa Akoujim • Fatima Zahra El Maachi<br/><button onClick={() => setShowTeam(false)} style={{ marginTop: 6, background: "#eee", border: 0, borderRadius: 8, padding: "4px 12px" }}>{T.close}</button></div>}
         </div>
       </div>
