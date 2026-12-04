@@ -29,7 +29,7 @@ export default function Home() {
   const loadedRef = useRef(false);
 
   // Jardin - garde 48h
-  useEffect(() => { try { const s = localStorage.getItem("mon-jardin-plantes"); if (s) { const arr = JSON.parse(s); if (Array.isArray(arr)) { const now = Date.now(); const valid = arr.filter((pl: any) => { if (!pl.savedAt) return true; return (now - pl.savedAt) < 48*60*60*1000; }); setMyPlants(valid); } } } catch {} loadedRef.current = true; }, []);
+  useEffect(() => { try { const s = localStorage.getItem("mon-jardin-plantes"); if (s) { const arr = JSON.parse(s); if (Array.isArray(arr)) { setMyPlants(arr); } } } catch {} loadedRef.current = true; }, []);
   useEffect(() => { if (!loadedRef.current) return; try { localStorage.setItem("mon-jardin-plantes", JSON.stringify(myPlants)); } catch {} }, [myPlants]);
   const removePlant = (idx: number) => { setMyPlants((prev) => { const next = prev.filter((_, i) => i !== idx); try { localStorage.setItem("mon-jardin-plantes", JSON.stringify(next)); } catch {} return next; }); };
 
@@ -88,7 +88,7 @@ export default function Home() {
 
   return (
     <main style={{ padding: 16, paddingBottom: 76, marginBottom: 0, background: "#ffffff", overflowX: "hidden", minHeight: "100vh", position: "relative" }}>
-      <style>{`body,html{background:#ffffff !important;margin:0;padding:0;overflow-x:hidden} .leafFade{position:absolute;opacity:0;animation:leafFade 5s ease-in-out infinite;pointer-events:none;z-index:0} @keyframes leafFade{0%{opacity:0;transform:scale(0.6) rotate(0deg)}25%{opacity:0.5;transform:scale(1) rotate(12deg)}50%{opacity:0.7;transform:scale(1.05) rotate(-8deg)}75%{opacity:0.4;transform:scale(1) rotate(8deg)}100%{opacity:0;transform:scale(0.6) rotate(0deg)}} .glowTitle{text-shadow:0 0 18px rgba(34,197,94,0.7);font-size:32px} .shine{border-radius:22px}  `}</style>
+      <style>{`body,html{background:#ffffff !important;margin:0;padding:0;overflow-x:hidden} .leafFade{position:absolute;opacity:0;animation:leafFade 5s ease-in-out infinite;pointer-events:none;z-index:0} @keyframes leafFade{0%{opacity:0;transform:scale(0.6) rotate(0deg)}25%{opacity:0.5;transform:scale(1) rotate(12deg)}50%{opacity:0.7;transform:scale(1.05) rotate(-8deg)}75%{opacity:0.4;transform:scale(1) rotate(8deg)}100%{opacity:0;transform:scale(0.6) rotate(0deg)}} .glowTitle{text-shadow:0 0 18px rgba(34,197,94,0.7);font-size:32px} .shine{border-radius:22px} @keyframes iMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}} .iBtn{animation:iMove 2s infinite !important}`}</style>
 
       {/* Feuilles - apparaissent / disparaissent derriere */}
       <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden", background: "transparent" }}>
@@ -117,7 +117,7 @@ export default function Home() {
         {page === "home" && (
           <>
             <div style={{ textAlign: "center" }}>
-              <h1 className="glowTitle" style={{ margin: 0, color: "#0F3D2E" }}>🩺 {T.title}</h1>
+              <h1 className="glowTitle" style={{ margin: 0, color: "#0F3D2E" }}>🌱 {T.title}</h1>
               <p style={{ color: "#666", fontSize: 14, margin: "6px 0" }}>{T.sub}</p>
             </div>
             <div style={{ background: "#ffffff", padding: 14, borderRadius: 18, marginTop: 12, boxShadow: "0 4px 18px rgba(0,0,0,0.06)" }}>
@@ -146,7 +146,7 @@ export default function Home() {
           <>
             <div style={{ textAlign: "center", padding: 18, borderRadius: 22, background: "#F0FDF4", border: "1px solid #eeeeee", marginTop: 10 }}>
               <h2 style={{ margin: 0 }}>🌿 {T.gardenTitle}</h2><p style={{ color: "#666", fontSize: 13 }}>{T.gardenSub}</p>
-              <div style={{ fontSize: 13, fontWeight: "bold" }}>🪴 {myPlants.length} {T.gardenBadge1} - ⏰ 48h</div>
+              <div style={{ fontSize: 13, fontWeight: "bold" }}>🪴 {myPlants.length} {T.gardenBadge1} - 100%</div>
             </div>
             {myPlants.length === 0 && <p style={{ textAlign: "center", color: "#888", marginTop: 20 }}>{T.noPlant}</p>}
             {myPlants.map((p, i) => (
