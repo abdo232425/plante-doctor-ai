@@ -31,9 +31,7 @@ export default function Home() {
   const analyse = async () => { if (!img) return; setLoad(true); setRes(null); setErrMsg(""); const ai = await analyseAI(img); if (ai) { setRes(ai); const newPlant = { name: ai.scientific ? ai.name + " (" + ai.scientific + ")" : ai.name, img: img, water: ai.watering, growth: ai.health }; setMyPlants((prev) => [newPlant, ...prev]); } setLoad(false); };
   const removePlant = (idx: number) => { setMyPlants((prev) => prev.filter((_, i) => i !== idx)); };
   return (
-    <>
-    <div style={{ position: "fixed", top: 0, left: 0, right: 0, bottom: 0, zIndex: -1, backgroundImage: "url(/background.jpg)", backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
-    <main style={{ maxWidth: 680, margin: "auto", padding: 16, paddingBottom: 90, fontFamily: "sans-serif", minHeight: "100vh", backgroundColor: "transparent", color: "#0F3D2E", position: "relative", zIndex: 1 }}>
+    <main style={{ maxWidth: 680, margin: "auto", padding: 16, paddingBottom: 90, fontFamily: "sans-serif", minHeight: "100vh", backgroundImage: "url(/background.jpg)", backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed", backgroundColor: "rgba(255,249,232,0.92)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <span style={{ fontWeight: "900", fontSize: 22, color: "#0F3D2E" }}>Plante Doctor AI</span>
         <button onClick={() => setLang(lang === "ar" ? "fr" : "ar")} style={{ padding: "6px 10px", border: "none", background: "transparent", fontWeight: "bold", fontSize: 13, color: "#0F3D2E" }}>{lang === "ar" ? "Francais" : "العربية"}</button>
@@ -43,7 +41,7 @@ export default function Home() {
           <div style={{ textAlign: "center", marginTop: 10 }}>
             <img src="/exposition.jpg" alt="Exposition" style={{ width: "100%", borderRadius: 18, border: "1px solid #eeeeee" }} />
           </div>
-          <div style={{ height: 12 }}></div>
+          <div style={{ height: 400 }}></div>
           <div style={{ textAlign: "center", background: "#fff", padding: 16, borderRadius: 18, border: "1px solid #eeeeee" }}>
             <p style={{ fontWeight: "bold", margin: "0 0 8px 0" }}>Scannez pour entrer</p>
             <img src="/qr-plante-doctor.png" alt="QR Code" style={{ width: 180, height: 180, borderRadius: 12 }} />
@@ -53,7 +51,7 @@ export default function Home() {
       )}
       {page === "home" && (
         <div>
-          <div style={{ padding: 22, borderRadius: 22, textAlign: "center", marginTop: 10, background: "rgba(255,249,232,0.85)", color: "#0F3D2E", border: "1px solid #E8DCC8" }}>
+          <div style={{ padding: 22, borderRadius: 22, textAlign: "center", marginTop: 10, background: "linear-gradient(90deg,#0F3D2E,#1a7a4a,#E86A33,#FF8A3D,#0F3D2E)", color: "#fff" }}>
             <div style={{ fontSize: 52, background: "#fff", width: 84, height: 84, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", margin: "auto" }}>📷</div>
             <h1 style={{ margin: "10px 0 5px 0", fontSize: 28 }}>{T.title} AI</h1>
             <p style={{ margin: 0, fontSize: 14 }}>{T.sub}</p>
@@ -88,12 +86,11 @@ export default function Home() {
           </div>
         </div>
       )}
-      <div style={{ position: "fixed", bottom: 8, left: 10, right: 10, zIndex: 80, background: "transparent", padding: "8px", display: "flex", gap: 8, borderRadius: 18, border: "none" }}>
-        <button onClick={() => setPage("apropos")} style={{ flex: 1, padding: "10px 6px", borderRadius: 12, border: "1px solid #E8DCC8", background: page === "apropos" ? "#0F3D2E" : "rgba(255,249,232,0.92)", color: page === "apropos" ? "#fff" : "#0F3D2E", fontWeight: "900", fontSize: 14, opacity: 1 }}>A propos</button>
-        <button onClick={() => setPage("home")} style={{ flex: 1, padding: "8px 6px", borderRadius: 12, border: "1px solid #E8DCC8", background: page === "home" ? "#0F3D2E" : "rgba(255,249,232,0.92)", color: page === "home" ? "#fff" : "#0F3D2E", fontWeight: "900", fontSize: 14, opacity: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}><span>🩺</span><span>Diagnostic</span></button>
-        <button onClick={() => setPage("garden")} style={{ flex: 1, padding: "8px 6px", borderRadius: 12, border: "1px solid #E8DCC8", background: page === "garden" ? "#0F3D2E" : "rgba(255,249,232,0.92)", color: page === "garden" ? "#fff" : "#0F3D2E", fontWeight: "900", fontSize: 14, opacity: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 2 }}><span>🌿</span><span>Mon jardin</span></button>
+      <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 80, background: "#ffffff", borderTop: "1px solid #eeeeee", padding: "10px 12px", display: "flex", gap: 10 }}>
+        <button onClick={() => setPage("apropos")} style={{ flex: 1, padding: 12, borderRadius: 14, border: "none", background: page === "apropos" ? "#0F3D2E" : "#F3F4F6", color: page === "apropos" ? "#fff" : "#0F3D2E", fontWeight: "bold" }}>A propos</button>
+        <button onClick={() => setPage("home")} style={{ flex: 1, padding: 12, borderRadius: 14, border: "none", background: page === "home" ? "#0F3D2E" : "#F3F4F6", color: page === "home" ? "#fff" : "#0F3D2E", fontWeight: "bold" }}>📷 Diagnostic</button>
+        <button onClick={() => setPage("garden")} style={{ flex: 1, padding: 12, borderRadius: 14, border: "none", background: page === "garden" ? "#E86A33" : "#F3F4F6", color: page === "garden" ? "#fff" : "#0F3D2E", fontWeight: "bold" }}>🌿 Mon jardin</button>
       </div>
     </main>
-    </>
   );
 }
